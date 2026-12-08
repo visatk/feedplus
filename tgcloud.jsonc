@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+
+  // Schedules are always UTC and are the full set: anything not listed here stops on the next push.
+  "schedules": {
+    // Sends the 24h digest to every user whose next_digest_at has passed.
+    "dispatch": { "task": "dispatch",  "cron": "*/10 * * * *" },
+    // Re-fetches feeds that have subscribers (each feed ~every 2h, with back-off on errors).
+    "poll":     { "task": "pollFeeds", "cron": "*/30 * * * *" },
+    // Prunes old stories and feeds nobody follows.
+    "cleanup":  { "task": "cleanup",   "cron": "17 3 * * *" }
+  }
+}
